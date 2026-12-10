@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>DecodedLinks clipboard helper</title>
+</head>
+<body>
+  <!-- Hidden helper page: only used on Chrome versions where the service worker
+       can't write to the clipboard itself. -->
+  <textarea id="clip" aria-hidden="true"></textarea>
+  <script src="offscreen.js"></script>
+</body>
+</html>

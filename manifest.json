@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "DecodedLinks | Unicode URL Copier",
+  "short_name": "DecodedLinks",
+  "version": "1.0.0",
+  "description": "One click copies the current tab's URL with Arabic, Persian, Hebrew, CJK and other Unicode characters decoded and readable.",
+  "author": "drek124",
+  "homepage_url": "https://github.com/drek124",
+  "minimum_chrome_version": "121",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "decodedlinks@drek124",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "permissions": ["activeTab", "clipboardWrite", "offscreen"],
+  "background": {
+    "service_worker": "src/background.js",
+    "scripts": ["src/background.js"],
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Copy decoded URL (Ctrl+Shift+U)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+U",
+        "mac": "Command+Shift+U"
+      },
+      "description": "Copy the current tab's decoded URL"
+    }
+  }
+}

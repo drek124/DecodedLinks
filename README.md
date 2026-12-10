@@ -1,0 +1,59 @@
+<div align="center">
+
+<img src="icons/icon128.png" width="96" alt="DecodedLinks icon">
+
+# DecodedLinks
+
+**Copy URLs the way humans read them.**
+
+![Chrome](https://img.shields.io/badge/Chrome-121%2B-1a73e8)
+![Firefox](https://img.shields.io/badge/Firefox-140%2B-ff7139)
+![Manifest V3](https://img.shields.io/badge/Manifest-V3-555)
+![Zero dependencies](https://img.shields.io/badge/dependencies-0-188038)
+![No tracking](https://img.shields.io/badge/tracking-none-188038)
+
+</div>
+
+```diff
+- https://example.com/%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9
++ https://example.com/العربية
+```
+
+One click or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> copies the current tab's URL in readable form. It works with Arabic, Persian, Hebrew, Chinese, Japanese, Korean, emoji and other non-Latin text. You get a ✓ badge and the URL is on your clipboard. No popup, no settings.
+
+## Install
+
+Download the zip for your browser from **[Releases](../../releases)**.
+
+**Chrome:** unzip it, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the unzipped folder. You can change the shortcut at `chrome://extensions/shortcuts`.
+
+**Firefox:** go to `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and pick the zip. Temporary add-ons are removed when Firefox restarts; a permanent install has to be signed by Mozilla through [AMO](https://addons.mozilla.org/developers/). Firefox keeps new toolbar buttons in the 🧩 menu, so pin it to see the ✓ badge. You can change the shortcut at `about:addons` → ⚙ → **Manage Extension Shortcuts**.
+
+You can also load this repo folder directly in either browser. Firefox will warn about the Chrome-only `offscreen` permission, which the Firefox zip leaves out.
+
+## Decodes the text, keeps the structure
+
+| Kind of character | What happens |
+| --- | --- |
+| Non-ASCII letters: `%D8%B3`, `%E4%B8%AD`… | Decoded: `س`, `中` |
+| Reserved ASCII: `%2F %3F %23 %26 %3D %25 %20` | Left as-is, so the URL means the same thing |
+| Broken or partial UTF-8 | Left as-is |
+| Invisible characters: bidi overrides, zero-width space, BOM, NBSP | Left as-is, so they can't spoof the URL |
+| Punycode domains: `xn--mgbh0fb.xn--kgbechtv` | Decoded: `مثال.إختبار`, unless the label could pass for a Latin domain |
+
+Paste the copied URL into the address bar and it opens the exact same page.
+
+## Privacy
+
+It only uses the `activeTab` and `clipboardWrite` permissions, plus `offscreen` as a clipboard fallback on Chrome before version 157. It never reads page content, makes no network requests, collects no analytics and stores nothing. Neither browser shows an install warning.
+
+## Dev
+
+```
+node --test test/decode.test.mjs   # decoder tests
+node scripts/build.mjs             # writes dist/*-chrome.zip and dist/*-firefox.zip
+```
+
+The extension itself is plain JavaScript with no build step; the build script only packages it. The decoding logic is in [`src/decode.js`](src/decode.js). Both scripts need Node 22.12 or newer and have no dependencies.
+
+**Releasing:** publish a GitHub release with a tag like `v1.2.0`. The [workflow](.github/workflows/release.yml) runs the tests, builds both zips with that version and attaches them to the release.
