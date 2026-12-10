@@ -11,6 +11,7 @@
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-555)
 ![Zero dependencies](https://img.shields.io/badge/dependencies-0-188038)
 ![No tracking](https://img.shields.io/badge/tracking-none-188038)
+[![MIT License](https://img.shields.io/badge/license-MIT-555)](LICENSE)
 
 </div>
 
@@ -57,3 +58,7 @@ node scripts/build.mjs             # writes dist/*-chrome.zip and dist/*-firefox
 The extension itself is plain JavaScript with no build step; the build script only packages it. The decoding logic is in [`src/decode.js`](src/decode.js). Both scripts need Node 22.12 or newer and have no dependencies.
 
 **Releasing:** publish a GitHub release with a tag like `v1.2.0`. The [workflow](.github/workflows/release.yml) runs the tests, builds both zips with that version and attaches them to the release.
+
+## License
+
+[MIT](LICENSE) © drek124

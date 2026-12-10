@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "DecodedLinks | Unicode URL Copier",
   "short_name": "DecodedLinks",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "One click copies the current tab's URL with Arabic, Persian, Hebrew, CJK and other Unicode characters decoded and readable.",
   "author": "drek124",
   "homepage_url": "https://github.com/drek124",
