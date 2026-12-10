@@ -44,9 +44,10 @@ const TARGETS = {
   },
 };
 
-const INCLUDE = ['src', 'icons']; // plus the generated manifest.json
+const INCLUDE = ['src', 'icons', 'LICENSE']; // plus the generated manifest.json
 
 function listFiles(dir) {
+  if (fs.statSync(path.join(ROOT, dir)).isFile()) return [dir];
   return fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((e) => {
     const rel = `${dir}/${e.name}`;
     return e.isDirectory() ? listFiles(rel) : [rel];
