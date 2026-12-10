@@ -11,22 +11,38 @@ const FEEDBACK = {
   error: { text: '!', color: '#d93025', ms: 3000 },
 };
 
+const LINK_MENU_ID = 'copy-decoded-link';
+
 // Clicking the icon and the Ctrl+Shift+U shortcut (_execute_action) both land here.
 // Either gesture grants activeTab, which is what makes tab.url readable.
 api.action.onClicked.addListener((tab) => {
-  copyDecodedUrl(tab);
-});
-
-async function copyDecodedUrl(tab) {
-  const tabId = tab?.id;
   const rawUrl = tab?.url || tab?.pendingUrl;
-
   if (!rawUrl) {
     // chrome://, about:, browser stores, other extensions' pages, etc. never grant activeTab.
-    await flash(tabId, 'error', "The browser doesn't let extensions read this page's URL");
+    flash(tab?.id, 'error', "The browser doesn't let extensions read this page's URL");
     return;
   }
+  copyDecoded(rawUrl, tab.id);
+});
 
+// Right-click a link → "Copy decoded link". The browser hands us the link's resolved
+// URL directly, so this needs no access to the page.
+api.runtime.onInstalled.addListener(registerMenus);
+api.runtime.onStartup.addListener(registerMenus);
+
+async function registerMenus() {
+  await api.contextMenus.removeAll();
+  api.contextMenus.create(
+    { id: LINK_MENU_ID, title: 'Copy decoded link', contexts: ['link'] },
+    () => void api.runtime.lastError, // already exists: fine
+  );
+}
+
+api.contextMenus.onClicked.addListener((info, tab) => {
+  if (info.menuItemId === LINK_MENU_ID && info.linkUrl) copyDecoded(info.linkUrl, tab?.id);
+});
+
+async function copyDecoded(rawUrl, tabId) {
   let text;
   try {
     text = decodeUrl(rawUrl);

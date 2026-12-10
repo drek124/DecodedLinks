@@ -19,7 +19,7 @@
 + https://example.com/العربية
 ```
 
-One click or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> copies the current tab's URL in readable form. It works with Arabic, Persian, Hebrew, Chinese, Japanese, Korean, emoji and other non-Latin text. You get a ✓ badge and the URL is on your clipboard. No popup, no settings.
+One click or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> copies the current tab's URL in readable form. To copy a link on the page instead, right-click it and choose **Copy decoded link**. It works with Arabic, Persian, Hebrew, Chinese, Japanese, Korean, emoji and other non-Latin text. You get a ✓ badge and the URL is on your clipboard. No popup, no settings.
 
 ## Install
 
@@ -45,7 +45,7 @@ Paste the copied URL into the address bar and it opens the exact same page.
 
 ## Privacy
 
-It only uses the `activeTab` and `clipboardWrite` permissions, plus `offscreen` as a clipboard fallback on Chrome before version 157. It never reads page content, makes no network requests, collects no analytics and stores nothing. Neither browser shows an install warning.
+It only uses the `activeTab`, `clipboardWrite` and `contextMenus` permissions, plus `offscreen` as a clipboard fallback on Chrome before version 157. It never reads page content, makes no network requests, collects no analytics and stores nothing. Chrome's permission list shows no install warning for any of them.
 
 ## Dev
 
