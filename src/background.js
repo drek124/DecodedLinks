@@ -13,9 +13,12 @@ const FEEDBACK = {
 
 const LINK_MENU_ID = 'copy-decoded-link';
 
-// Clicking the icon and the Ctrl+Shift+U shortcut (_execute_action) both land here.
-// Either gesture grants activeTab, which is what makes tab.url readable.
-api.action.onClicked.addListener((tab) => {
+const COPY_COMMAND = 'copy-decoded-url';
+
+// Clicking the icon opens src/popup.html. The Ctrl+Shift+U shortcut skips the popup and
+// copies straight away; the keypress grants activeTab, which is what makes tab.url readable.
+api.commands.onCommand.addListener((command, tab) => {
+  if (command !== COPY_COMMAND) return;
   const rawUrl = tab?.url || tab?.pendingUrl;
   if (!rawUrl) {
     // chrome://, about:, browser stores, other extensions' pages, etc. never grant activeTab.

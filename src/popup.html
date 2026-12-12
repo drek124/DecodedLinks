@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>DecodedLinks</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <main id="ready" hidden>
+    <label class="field">
+      <span class="label">Link text</span>
+      <input id="title" type="text" spellcheck="false" autocomplete="off">
+    </label>
+    <div class="field">
+      <span class="label">URL</span>
+      <output id="url" dir="auto"></output>
+    </div>
+
+    <div class="actions">
+      <button id="copy-url" type="button">
+        <span class="text">Copy decoded URL</span>
+      </button>
+      <button id="copy-link" type="button" class="secondary" title="Pastes as clickable link text in Word, Docs, Notion, Slack, email…">
+        <span class="text">Copy hyperlink</span>
+        <kbd>Enter</kbd>
+      </button>
+    </div>
+  </main>
+
+  <p id="blocked" class="note" hidden>
+    The browser doesn't let extensions read this page's URL.
+  </p>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+
+  <footer class="shortcut" id="shortcut-row" hidden>
+    <span class="shortcut-label" title="Copies the decoded URL on any page, without opening this popup">Instant copy shortcut</span>
+    <kbd id="shortcut-keys"></kbd>
+    <button id="shortcut-change" type="button" class="link">Change</button>
+    <button id="shortcut-reset" type="button" class="link" hidden>Reset</button>
+  </footer>
+</body>
+</html>

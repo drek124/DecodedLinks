@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "DecodedLinks | Unicode URL Copier",
   "short_name": "DecodedLinks",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "One click copies the current tab's URL with Arabic, Persian, Hebrew, CJK and other Unicode characters decoded and readable.",
   "author": "drek124",
   "homepage_url": "https://github.com/drek124",
@@ -23,7 +23,8 @@
     "type": "module"
   },
   "action": {
-    "default_title": "Copy decoded URL (Ctrl+Shift+U)",
+    "default_title": "DecodedLinks",
+    "default_popup": "src/popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
@@ -38,12 +39,15 @@
     "128": "icons/icon128.png"
   },
   "commands": {
-    "_execute_action": {
+    "copy-decoded-url": {
       "suggested_key": {
         "default": "Ctrl+Shift+U",
         "mac": "Command+Shift+U"
       },
       "description": "Copy the current tab's decoded URL"
+    },
+    "_execute_action": {
+      "description": "Open the DecodedLinks popup"
     }
   }
 }

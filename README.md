@@ -20,7 +20,12 @@
 + https://example.com/العربية
 ```
 
-One click or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> copies the current tab's URL in readable form. To copy a link on the page instead, right-click it and choose **Copy decoded link**. It works with Arabic, Persian, Hebrew, Chinese, Japanese, Korean, emoji and other non-Latin text. You get a ✓ badge and the URL is on your clipboard. No popup, no settings.
+Click the toolbar icon and pick one:
+
+- **Copy decoded URL** copies the current tab's URL in readable form.
+- **Copy hyperlink** copies the page title as a clickable link, so pasting into Word, Google Docs, Outlook, Notion, Slack or Teams gives you <ins>Example Site</ins> instead of a raw URL. You can edit the link text in the popup first; <kbd>Enter</kbd> copies it. Apps that only take plain text get the decoded URL.
+
+<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> skips the popup and copies the decoded URL straight away, with a ✓ badge. To pick different keys, click **Change** at the bottom of the popup. To copy a link on the page instead, right-click it and choose **Copy decoded link**. It works with Arabic, Persian, Hebrew, Chinese, Japanese, Korean, emoji and other non-Latin text. No settings.
 
 ## Install
 
@@ -46,7 +51,7 @@ Paste the copied URL into the address bar and it opens the exact same page.
 
 ## Privacy
 
-It only uses the `activeTab`, `clipboardWrite` and `contextMenus` permissions, plus `offscreen` as a clipboard fallback on Chrome before version 157. It never reads page content, makes no network requests, collects no analytics and stores nothing. Chrome's permission list shows no install warning for any of them.
+It only uses the `activeTab`, `clipboardWrite` and `contextMenus` permissions, plus `offscreen` as a clipboard fallback on Chrome before version 157. It reads the current tab's URL and title only when you click the icon or press the shortcut, never page content, and it makes no network requests, collects no analytics and stores nothing. Chrome's permission list shows no install warning for any of them.
 
 ## Dev
 
